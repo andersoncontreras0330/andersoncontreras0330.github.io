@@ -243,6 +243,21 @@ footer nav a + a::before { content: "•"; display: inline-block; margin: 0 10px
 footer .pie-titulo { margin: 0; font-size: 14px; font-weight: 500; color: var(--texto); }
 footer .insignias { justify-content: flex-start; margin: 0; }
 /* Lo legal, abajo y centrado, separado por una línea suave. */
+/* Las redes (2026-12-03): cuadros de vidrio con el ícono en el azul de la marca; al pasar,
+   el azul de los botones, como «Descargar». */
+.pie-redes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.redes { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.redes a, .red-sin {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--linea-fuerte); border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)); color: var(--acento);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.redes svg { width: 21px; height: 21px; }
+.redes a:hover, .redes a:focus-visible {
+  transform: translateY(-1px); border-color: transparent; color: #fff;
+  background: linear-gradient(180deg, #3B82F6, #1E6FFF); box-shadow: 0 12px 28px -10px rgba(30, 111, 255, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.red-sin { cursor: default; }
 .pie-legal { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.06); text-align: center; }
 .pie-legal p { margin: 4px auto; max-width: 860px; text-wrap: balance; font-size: 12.5px; line-height: 1.6; color: var(--tenue); }
 .pie-legal a { color: var(--suave); }
@@ -258,6 +273,7 @@ footer .insignias { justify-content: flex-start; margin: 0; }
   footer nav { justify-content: center; gap: 8px 18px; }
   footer nav a + a::before { display: none; }
   .pie-app { flex-direction: column; gap: 12px; }
+  .pie-redes { flex-direction: column; gap: 12px; }
   footer .insignias { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
